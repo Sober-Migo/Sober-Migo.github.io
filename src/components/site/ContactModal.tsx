@@ -100,7 +100,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md anim-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 [[data-theme=light]_&]:bg-black/35 backdrop-blur-md anim-fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

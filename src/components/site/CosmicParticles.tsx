@@ -29,7 +29,7 @@ export function CosmicParticles() {
     let dpr = 1;
 
     // Harmonized with cosmic nebula palette
-    const particleColors = [
+    const darkColors = [
       "245, 158, 11", // Warm amber / solar gold
       "168, 85, 247", // Amethyst / violet
       "99, 102, 241", // Electric indigo
@@ -38,13 +38,27 @@ export function CosmicParticles() {
       "217, 70, 239", // Cosmic dust magenta
     ];
 
+    const lightColors = [
+      "154, 83, 30", // Deep copper amber
+      "99, 102, 241", // Electric indigo
+      "14, 165, 233", // Azure sky
+      "147, 51, 234", // Rich violet
+      "42, 104, 56", // Forest jade
+      "180, 83, 9", // Bronze
+    ];
+
     let particles: Particle[] = [];
 
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    function isLightMode() {
+      return document.documentElement.dataset.theme === "light";
+    }
+
     function initParticles() {
+      const palette = isLightMode() ? lightColors : darkColors;
       // Responsive particle count proportional to viewport area (sparse, subtle, elegant)
       const count = Math.min(
         75,
@@ -60,9 +74,10 @@ export function CosmicParticles() {
             ? 1.3 + Math.random() * 0.7 // Medium stardust mote
             : 0.6 + Math.random() * 0.6; // Fine cosmic dust
 
-        const baseAlpha = 0.2 + Math.random() * 0.45;
-        const colorRgb =
-          particleColors[Math.floor(Math.random() * particleColors.length)];
+        const baseAlpha = isLightMode()
+          ? 0.25 + Math.random() * 0.4
+          : 0.2 + Math.random() * 0.45;
+        const colorRgb = palette[Math.floor(Math.random() * palette.length)];
 
         particles.push({
           x: Math.random() * width,
@@ -98,6 +113,15 @@ export function CosmicParticles() {
 
     resize();
     window.addEventListener("resize", resize, { passive: true });
+
+    // Watch for light/dark theme toggles
+    const themeObserver = new MutationObserver(() => {
+      initParticles();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
 
     let isDocumentVisible = !document.hidden;
     function handleVisibilityChange() {
@@ -183,6 +207,7 @@ export function CosmicParticles() {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      themeObserver.disconnect();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };

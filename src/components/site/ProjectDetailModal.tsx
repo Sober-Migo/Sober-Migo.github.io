@@ -50,7 +50,7 @@ export function ProjectDetailModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-md anim-fade-in print:hidden"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 [[data-theme=light]_&]:bg-black/40 backdrop-blur-md anim-fade-in print:hidden"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

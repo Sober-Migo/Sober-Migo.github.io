@@ -54,8 +54,8 @@ export function ProjectSkillChart({ data, projectId }: ProjectSkillChartProps) {
       .enter()
       .append("path")
       .attr("fill", (d, i) => d.data.color || defaultColors[i % defaultColors.length])
-      .attr("stroke", "rgba(7, 9, 14, 0.5)")
-      .attr("stroke-width", "1.5px")
+      .attr("stroke", "var(--color-surface)")
+      .attr("stroke-width", "2px")
       .style("cursor", "pointer")
       .on("mouseenter", function (_event, d) {
         d3.select(this)
