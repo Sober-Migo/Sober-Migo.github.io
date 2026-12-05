@@ -63,7 +63,47 @@ Welcome to the official repository for **Ahmed Magdy Hassan's** AI & Machine Lea
 
 ## 🚀 Key Engineering Projects
 
-### 1. [PACE — Egyptian Psychiatric Speech Analytics](https://github.com/Sober-Migo/PACE-Egyptian_Psychiatric_Speech_Analytics)
+### 1. [Fasten Your Seat Belts — Applied AI Studio](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts)
+
+A custom-built product studio for five applied-AI demos, backed by documented datasets, evaluation results, and a FastAPI inference service.
+
+**Explore:** [Portfolio project page](https://sober-migo.github.io/#work) · [Interactive studio](https://sober-migo-fasten-your-seat-belts-ai.hf.space/) · [Source repository](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts)
+
+#### Full studio tour
+
+<a href="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/assets/full-demo.gif">
+  <img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/assets/full-demo.gif" alt="Full tour of the Fasten Your Seat Belts studio and its five product demos" width="100%"/>
+</a>
+
+#### Product demos
+
+<table>
+  <tr>
+    <td width="50%" align="center"><b>Store Sales Outlook</b><br/><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/main/01_machine_learning">Source & documentation</a></td>
+    <td width="50%" align="center"><b>Apparel Vision</b><br/><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/main/02_deep_learning">Source & documentation</a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/01_machine_learning/assets/demo.gif" alt="Store Sales Outlook forecast demo" width="100%"/></td>
+    <td><img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/02_deep_learning/assets/demo.gif" alt="Apparel Vision image classification demo" width="100%"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Voice of the Customer</b><br/><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/main/03_nlp">Source & documentation</a></td>
+    <td width="50%" align="center"><b>Product Q&amp;A Finder</b><br/><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/main/04_generative_ai_llms">Source & documentation</a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/03_nlp/assets/demo.gif" alt="Voice of the Customer sentiment analysis demo" width="100%"/></td>
+    <td><img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/04_generative_ai_llms/assets/demo.gif" alt="Product Q&A Finder evidence-backed search demo" width="100%"/></td>
+  </tr>
+</table>
+
+<div align="center">
+  <b>Hermes SQL Assistant</b> · <a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/main/05_applied_systems/01_hermes_sql_assistant">Source & documentation</a><br/>
+  <a href="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/05_applied_systems/01_hermes_sql_assistant/assets/demo.gif">
+    <img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/05_applied_systems/01_hermes_sql_assistant/assets/demo.gif" alt="Hermes SQL Assistant business question and results demo" width="80%"/>
+  </a>
+</div>
+
+### 2. [PACE — Egyptian Psychiatric Speech Analytics](https://github.com/Sober-Migo/PACE-Egyptian_Psychiatric_Speech_Analytics)
 - **Domain:** Clinical Speech Signal Processing & Dialectal Arabic ASR
 - **Architecture:** Fine-tuned `Wav2Vec2` & OpenAI `Whisper` backbones on dialectal Egyptian Arabic audio recordings.
 - **Key Contributions:**
@@ -71,7 +111,11 @@ Welcome to the official repository for **Ahmed Magdy Hassan's** AI & Machine Lea
   - Custom dataset preprocessing pipeline handling low-resource Egyptian dialect speech.
   - Multi-modal fusion aligning acoustic biomarkers with clinical psychiatric assessment scores.
 
-### 2. [End-to-End RAG Medical System](https://github.com/Sober-Migo/RAG) · [Live Space](https://huggingface.co/spaces/Sober-Migo/RAG)
+<a href="https://raw.githubusercontent.com/Sober-Migo/PACE-Egyptian_Psychiatric_Speech_Analytics/main/assets/demo.gif">
+  <img src="https://raw.githubusercontent.com/Sober-Migo/PACE-Egyptian_Psychiatric_Speech_Analytics/main/assets/demo.gif" alt="PACE Egyptian Arabic speech analytics demo" width="100%"/>
+</a>
+
+### 3. [End-to-End RAG — PDF Q&amp;A](https://github.com/Sober-Migo/RAG) · [Live Space](https://huggingface.co/spaces/Sober-Migo/RAG)
 - **Domain:** Generative AI & Retrieval-Augmented Generation
 - **Architecture:** Hybrid retrieval pipeline (Dense Semantic Embeddings + Sparse BM25) powered by Groq LLaMA 3.1 inference.
 - **Key Contributions:**
@@ -79,11 +123,15 @@ Welcome to the official repository for **Ahmed Magdy Hassan's** AI & Machine Lea
   - Sub-second vector retrieval with LangChain and Hugging Face embeddings.
   - Production deployment hosted on Hugging Face Spaces.
 
-### 3. [HelloML](https://github.com/Sober-Migo/HelloML)
+<a href="https://raw.githubusercontent.com/Sober-Migo/RAG/main/rag%20demo.gif">
+  <img src="https://raw.githubusercontent.com/Sober-Migo/RAG/main/rag%20demo.gif" alt="RAG PDF question answering demo" width="100%"/>
+</a>
+
+### 4. [HelloML Digit OCR](https://github.com/Sober-Migo/HelloML)
 - **Domain:** Foundations of Machine Learning & Model Evaluation
 - **Architecture:** PyTorch & Scikit-learn pipelines benchmarked across supervised classification, regression, and clustering tasks with reproducible cross-validation.
 
-### 4. Specializations & Certifications
+### 5. Specializations & Certifications
 - **[IBM Generative AI Engineering with LLMs Specialization](https://github.com/Sober-Migo/IBM_Generative_AI_Engineering_with_LLMs_Specialization):** Prompt engineering, LoRA/PEFT fine-tuning, LangChain integration, and vector stores.
 - **[DeepLearning.AI Natural Language Processing Specialization](https://github.com/Sober-Migo/NLP_Specialization):** Sequence-to-sequence transformers, attention mechanisms, word embeddings, and sentiment analysis.
 
@@ -134,6 +182,8 @@ npm run build
 - **X (Twitter):** [@Sober_Migo](https://x.com/Sober_Migo)
 - **Hugging Face:** [huggingface.co/Sober-Migo](https://huggingface.co/Sober-Migo)
 - **Kaggle:** [kaggle.com/ahmed4magdy](https://www.kaggle.com/ahmed4magdy)
+- **Freelance:** [Upwork](https://www.upwork.com/freelancers/~01611d2297cce0a7c9) · [Fiverr](https://www.fiverr.com/sober_migo/buying?source=avatar_menu_profile) · [Freelancer](https://www.freelancer.com/u/SoberMigo?frm=SoberMigo&sb=t) · [Guru](https://www.guru.com/freelancers/sober-migo)
+- **CV:** [View CV (PDF)](https://1drv.ms/b/c/06a46e959fbad871/IQD5V44wrcYSR42SYjrQprdfAftQzQIcFhbYnkD1yyDimR8)
 - **Email:** [ahmed022magdy@gmail.com](mailto:ahmed022magdy@gmail.com)
 
 ---
