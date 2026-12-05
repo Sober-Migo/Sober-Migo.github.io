@@ -122,7 +122,6 @@ npm run dev
 
 # 4. Build and bundle for static GitHub Pages production
 npm run build
-node scripts/bundle-github-pages.mjs
 ```
 
 ---

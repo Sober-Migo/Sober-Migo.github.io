@@ -43,6 +43,12 @@ export type ProjectMilestone = {
   status: MilestoneStatus;
 };
 
+export type ProjectDemo = {
+  title: string;
+  image: string;
+  alt: string;
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -59,6 +65,8 @@ export type Project = {
   milestones: ProjectMilestone[];
   completionStatus: string;
   live?: string;
+  website?: string;
+  demos?: ProjectDemo[];
   code: string;
   featured?: boolean;
 };
@@ -111,6 +119,13 @@ export const projects: Project[] = [
       { skill: "LLM Orchestration", percentage: 25, color: "#38bdf8" },
     ],
     live: "https://huggingface.co/spaces/Sober-Migo/RAG",
+    demos: [
+      {
+        title: "PDF question answering",
+        image: "https://raw.githubusercontent.com/Sober-Migo/RAG/main/rag%20demo.gif",
+        alt: "Recorded RAG demo showing a PDF being queried and grounded answers",
+      },
+    ],
     code: "https://github.com/Sober-Migo/RAG",
     featured: true,
   },
@@ -159,6 +174,14 @@ export const projects: Project[] = [
       { skill: "ASR & Whisper", percentage: 40, color: "#8ea58a" },
       { skill: "Acoustic Emotion", percentage: 35, color: "#c47a3a" },
       { skill: "FastAPI Backend", percentage: 25, color: "#6366f1" },
+    ],
+    demos: [
+      {
+        title: "PACE speech analytics",
+        image:
+          "https://raw.githubusercontent.com/Sober-Migo/PACE-Egyptian_Psychiatric_Speech_Analytics/main/assets/demo.gif",
+        alt: "Recorded PACE demo showing Egyptian Arabic speech analysis results",
+      },
     ],
     code: "https://github.com/Sober-Migo/PACE-Egyptian_Psychiatric_Speech_Analytics",
     featured: true,
@@ -215,50 +238,67 @@ export const projects: Project[] = [
     id: "seatbelts",
     title: "Fasten Your Seat Belts",
     description:
-      "Catalog of every course lab and assignment — ML, deep learning, NLP, and IBM generative AI — mapped for review.",
+      "A five-product applied-AI studio: store sales forecasting, apparel vision, customer review insights, evidence-backed product Q&A, and retail SQL analytics.",
     longDescription:
-      "An open-source reference library indexing hundreds of verified labs, notebooks, and problem sets completed across rigorous AI curricula. Mapped with architectural diagrams, mathematical derivations, reproducible Conda environment files, and solution blueprints for practical reference.",
+      "Fasten Your Seat Belts turns real-world datasets into five focused products with working demos, measured model performance, and clear limitations. A custom-built web interface connects to a FastAPI inference service hosted on Hugging Face; visitors use the purpose-built product studio rather than a Gradio interface. The repository documents the data, evaluation, and implementation behind each product.",
     highlights: [
-      "Structured catalog spanning classical ML, deep learning, NLP, and Generative AI",
-      "Self-contained, reproducible notebooks with complete mathematical explanations",
-      "Endorsed and starred by 25+ developers as an engineering revision handbook",
-      "Includes deployment scripts, Dockerfiles, and dataset preprocessing recipes",
+      "Five recorded product demos, from demand forecasting and image classification to SQL analytics",
+      "Built on documented real-world datasets, with evaluation results and limitations shown alongside the products",
+      "Custom browser interface connected to a FastAPI inference service",
+      "Open-source repository includes product documentation, data provenance, and implementation details",
     ],
     architecture:
-      "Curriculum Matrix → Domain Topic Track → Executable Notebook Unit → Automated Evaluation Suite → Documented Reference Handbook",
-    tags: ["Docs", "Curriculum", "GitHub"],
-    category: "Web",
-    tabs: ["Tools", "Research"],
-    technologies: ["Web", "AI/ML", "Python"],
-    stats: { stars: 25, forks: 7, updated: "Oct 2026" },
-    completionStatus: "Active Catalog",
-    milestones: [
+      "Documented real-world datasets → product-specific ML and retrieval systems → FastAPI inference service → custom interactive studio",
+    tags: ["FastAPI", "scikit-learn", "PyTorch", "Custom UI"],
+    category: "AI/Data",
+    tabs: ["AI/ML Projects", "Tools"],
+    technologies: ["Web", "AI/ML", "Python", "LLM/RAG"],
+    stats: { stars: 0, forks: 0, updated: "Dec 2026" },
+    completionStatus: "Five live product demos",
+    milestones: [],
+    skillDistribution: [],
+    live: "https://sober-migo-fasten-your-seat-belts-ai.hf.space/",
+    website: "https://sober-migo.github.io/Fasten_Your_Seat_Belts/",
+    demos: [
       {
-        date: "Jan 2026",
-        title: "Foundations Mapping",
-        description: "Stanford & DeepLearning.AI assignments structured & solved",
-        status: "completed",
+        title: "Full product studio",
+        image:
+          "https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/assets/full-demo.gif",
+        alt: "Recorded tour of the Fasten Your Seat Belts product studio and its five demos",
       },
       {
-        date: "Jun 2026",
-        title: "GenAI Labs Integration",
-        description: "IBM Generative AI engineering codebases indexed & annotated",
-        status: "completed",
+        title: "Store Sales Outlook",
+        image:
+          "https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/01_machine_learning/assets/demo.gif",
+        alt: "Recorded Store Sales Outlook demo showing forecast setup and results",
       },
       {
-        date: "Oct 2026",
-        title: "Handbook Publication",
-        description: "Comprehensive open-source revision repository published",
-        status: "completed",
+        title: "Apparel Vision",
+        image:
+          "https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/02_deep_learning/assets/demo.gif",
+        alt: "Recorded Apparel Vision demo showing image classification results",
+      },
+      {
+        title: "Voice of the Customer",
+        image:
+          "https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/03_nlp/assets/demo.gif",
+        alt: "Recorded Voice of the Customer demo showing sentiment and phrase signals",
+      },
+      {
+        title: "Product Q&A Finder",
+        image:
+          "https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/04_generative_ai_llms/assets/demo.gif",
+        alt: "Recorded Product Q&A Finder demo showing evidence-backed search results",
+      },
+      {
+        title: "Hermes SQL Assistant",
+        image:
+          "https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/05_applied_systems/01_hermes_sql_assistant/assets/demo.gif",
+        alt: "Recorded Hermes SQL Assistant demo showing a business question, SQL, and results",
       },
     ],
-    skillDistribution: [
-      { skill: "Deep Learning", percentage: 40, color: "#6366f1" },
-      { skill: "NLP Curricula", percentage: 35, color: "#c47a3a" },
-      { skill: "GenAI Labs", percentage: 25, color: "#8ea58a" },
-    ],
-    live: "https://github.com/Sober-Migo/Fasten_Your_Seat_Belts",
     code: "https://github.com/Sober-Migo/Fasten_Your_Seat_Belts",
+    featured: true,
   },
   {
     id: "ibm",
@@ -384,7 +424,7 @@ export const projectRoles: Record<string, string> = {
   rag: "Role: AI Engineer · ONNX embeddings & vector search pipeline",
   pace: "Role: Lead AI Engineer · Multi-task psychiatric speech pipeline",
   helloml: "Role: ML Developer · Digit OCR preprocessing & hyperparameter tuning",
-  seatbelts: "Role: Author · Curriculum mapping & reproducible labs catalog",
+  seatbelts: "Role: AI Product Builder · Five real-data applications and a custom product studio",
   ibm: "Role: Researcher · LoRA/QLoRA adapter tuning & DPO alignment",
   nlp: "Role: Practitioner · Transformer attention & sequence parsing",
 };

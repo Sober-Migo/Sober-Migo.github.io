@@ -40,9 +40,9 @@ type TechFilter = (typeof techFilterList)[number];
 
 const tabDescriptions: Record<TabType, string> = {
   All: "All public repositories, research tracks, and interactive demos.",
-  "AI/ML Projects": "Speech analytics, neural pipelines, and applied machine learning models.",
+  "AI/ML Projects": "Applied products, speech analytics, and research implementations.",
   Research: "Empirical speech studies, LoRA alignment labs, and NLP specialization tracks.",
-  Tools: "Interactive document retrieval spaces, OCR pipelines, and developer catalogs.",
+  Tools: "Interactive retrieval spaces, custom product studios, and developer tools.",
 };
 
 const tabIcons: Record<TabType, typeof Sparkles> = {
@@ -112,7 +112,7 @@ export function Projects() {
               Featured work
             </h2>
             <p className="mt-2 text-muted text-sm sm:text-base leading-relaxed">
-              Production systems, speech analytics, and research implementations.
+              Applied AI products, speech analytics, and research systems built for real use.
             </p>
           </div>
           <span className="font-mono text-xs text-muted">
@@ -387,6 +387,21 @@ function ProjectCard({
           {project.description}
         </p>
 
+        {project.demos?.[0] && (
+          <figure className="mt-5 overflow-hidden rounded-xl border border-line/80 bg-bg">
+            <img
+              src={project.demos[0].image}
+              alt={project.demos[0].alt}
+              loading="lazy"
+              decoding="async"
+              className="aspect-video w-full object-contain"
+            />
+            <figcaption className="border-t border-line/70 px-3 py-2 text-[11px] font-mono text-muted">
+              Recorded demo · {project.demos[0].title}
+            </figcaption>
+          </figure>
+        )}
+
         {/* D3 Animated Skill Proficiency Distribution Chart */}
         {project.skillDistribution && project.skillDistribution.length > 0 && (
           <ProjectSkillChart
@@ -428,7 +443,7 @@ function ProjectCard({
           <span>View details</span>
         </button>
 
-        <div className="flex items-center gap-3.5">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
           {project.live ? (
             <Tooltip content="Launch interactive demo on Hugging Face" position="top">
               <a
@@ -438,6 +453,19 @@ function ProjectCard({
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-accent hover:underline no-underline"
               >
                 <span>Live demo</span>
+                <ExternalLink size={13} />
+              </a>
+            </Tooltip>
+          ) : null}
+          {project.website ? (
+            <Tooltip content="Visit the project portfolio" position="top">
+              <a
+                href={project.website}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-fg/90 hover:text-fg hover:underline no-underline"
+              >
+                <span>Project site</span>
                 <ExternalLink size={13} />
               </a>
             </Tooltip>

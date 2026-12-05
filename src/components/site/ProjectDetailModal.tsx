@@ -128,6 +128,33 @@ export function ProjectDetailModal({
               </p>
             </div>
 
+            {project.demos && project.demos.length > 0 && (
+              <section aria-label="Recorded project demos">
+                <h3 className="mb-2.5 text-xs font-mono uppercase tracking-wider text-muted font-semibold">
+                  Recorded demos
+                </h3>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {project.demos.map((demo) => (
+                    <figure
+                      key={demo.title}
+                      className="overflow-hidden rounded-xl border border-line/80 bg-bg"
+                    >
+                      <img
+                        src={demo.image}
+                        alt={demo.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-video w-full object-contain"
+                      />
+                      <figcaption className="border-t border-line/70 px-3 py-2 text-xs font-medium text-fg/90">
+                        {demo.title}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Architecture Pipeline Flow */}
             {project.architecture && (
               <div className="rounded-xl border border-line/80 bg-surface/80 p-3.5">
@@ -214,7 +241,7 @@ export function ProjectDetailModal({
             Close
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {project.live ? (
               <a
                 href={project.live}
@@ -223,6 +250,18 @@ export function ProjectDetailModal({
                 className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs sm:text-sm font-semibold text-accent-fg hover:bg-accent/90 transition-colors no-underline shadow-md shadow-accent/20"
               >
                 <span>Live demo</span>
+                <ExternalLink size={14} />
+              </a>
+            ) : null}
+
+            {project.website ? (
+              <a
+                href={project.website}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/90 px-4 py-2 text-xs sm:text-sm font-semibold text-fg hover:border-accent hover:text-accent transition-colors no-underline"
+              >
+                <span>Project site</span>
                 <ExternalLink size={14} />
               </a>
             ) : null}

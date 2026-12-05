@@ -1,9 +1,23 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 
 const root = process.cwd();
+const buildAssetsDir = join(root, ".vercel/output/static/assets");
 const assetsDir = join(root, "assets");
-const files = readdirSync(assetsDir);
+
+if (!existsSync(buildAssetsDir)) {
+  console.error("Could not find the production assets from the latest Vite build");
+  process.exit(1);
+}
+
+const files = readdirSync(buildAssetsDir);
 
 const cssFile = files.find((f) => f.startsWith("styles-") && f.endsWith(".css"));
 const jsFile = files.find((f) => f.startsWith("index-") && f.endsWith(".js"));
@@ -11,6 +25,11 @@ const jsFile = files.find((f) => f.startsWith("index-") && f.endsWith(".js"));
 if (!cssFile || !jsFile) {
   console.error("Could not find bundled CSS or JS in assets/ directory");
   process.exit(1);
+}
+
+mkdirSync(assetsDir, { recursive: true });
+for (const file of files) {
+  copyFileSync(join(buildAssetsDir, file), join(assetsDir, file));
 }
 
 console.log(`Found production bundle: CSS=${cssFile}, JS=${jsFile}`);
@@ -23,6 +42,10 @@ html = html.replace(
   `<link rel="stylesheet" href="/assets/${cssFile}" />`
 );
 html = html.replace(
+  /(href=")\/assets\/styles-[^"]+\.css"/g,
+  (_match, prefix) => `${prefix}/assets/${cssFile}"`,
+);
+html = html.replace(
   /<link href="\/@tanstack-start\/styles\.css\?routes=__root__%2C%2F" rel="stylesheet" data-tanstack-router-dev-styles="true"\/>/,
   ""
 );
@@ -31,6 +54,10 @@ html = html.replace(
 html = html.replaceAll(
   "/@id/virtual:tanstack-start-dev-client-entry",
   `/assets/${jsFile}`
+);
+html = html.replace(
+  /((?:href|src)=")\/assets\/index-[^"]+\.js"/g,
+  (_match, prefix) => `${prefix}/assets/${jsFile}"`,
 );
 html = html.replaceAll(
   "/@tanstack-start/styles.css?routes=__root__%2C%2F",
