@@ -42,8 +42,8 @@ html = html.replace(
   `<link rel="stylesheet" href="/assets/${cssFile}" />`
 );
 html = html.replace(
-  /(href=")\/assets\/styles-[^"]+\.css"/g,
-  (_match, prefix) => `${prefix}/assets/${cssFile}"`,
+  /\/assets\/styles-[^"'\\\s]+\.css/g,
+  `/assets/${cssFile}`,
 );
 html = html.replace(
   /<link href="\/@tanstack-start\/styles\.css\?routes=__root__%2C%2F" rel="stylesheet" data-tanstack-router-dev-styles="true"\/>/,
@@ -56,8 +56,8 @@ html = html.replaceAll(
   `/assets/${jsFile}`
 );
 html = html.replace(
-  /((?:href|src)=")\/assets\/index-[^"]+\.js"/g,
-  (_match, prefix) => `${prefix}/assets/${jsFile}"`,
+  /\/assets\/index-[^"'\\\s]+\.js/g,
+  `/assets/${jsFile}`,
 );
 html = html.replaceAll(
   "/@tanstack-start/styles.css?routes=__root__%2C%2F",
